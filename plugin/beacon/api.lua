@@ -66,7 +66,7 @@ local function run_check(cfg, window, force)
         url = notice.url,
         version = notice.version,
         name = cfg.name,
-        installed = channels.installed(cfg),
+        installed = notice.installed,
       }
     or nil
   if notice then

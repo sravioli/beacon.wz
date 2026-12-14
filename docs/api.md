@@ -129,6 +129,7 @@ Fields:
 - `url` (`string`)
 - `version` (`string`, optional): release tag, for release notices.
 - `name` (`string`, optional): the watch's `name`, on notices returned by `available()`.
+- `installed` (`string`, optional): what the checkout had when the update was found (tag or HEAD commit).
 
 ### Beacon.Options
 

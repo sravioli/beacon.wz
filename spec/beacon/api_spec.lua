@@ -582,6 +582,11 @@ describe("beacon", function()
       assert.same({}, notices)
     end)
 
+    it("records the HEAD commit the update was found against", function()
+      check()
+      assert.equals(string.rep("a", 40), beacon.available()[1].installed)
+    end)
+
     it("notifies once per remote tip", function()
       check()
       wezterm.GLOBAL[state_key()] = { notified = state().notified }

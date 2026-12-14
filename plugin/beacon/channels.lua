@@ -13,6 +13,7 @@ local wezterm = require "wezterm"
 ---@field url string
 ---@field version? string Release tag, for release notices.
 ---@field name? string The watch's `name`, on notices returned by `available()`.
+---@field installed? string What the checkout had when the update was found (tag or HEAD commit).
 
 local M = {}
 
@@ -120,6 +121,7 @@ function M.stable(cfg)
     message = ("Version %s is available (installed: %s)."):format(tag, installed_tag),
     url = url,
     version = tag,
+    installed = installed_tag,
   }
 end
 
@@ -161,6 +163,7 @@ function M.unstable(cfg)
     return nil
   end
   return {
+    installed = git(cfg, "rev-parse", "HEAD"),
     key = "commit:" .. tip,
     title = cfg.name .. " update",
     message = ("New commits are available on %s. Update manually when ready."):format(branch),
