@@ -20,15 +20,15 @@ merges, or changes your files.
 
 ### Requirements
 
-Requires **WezTerm [`20230320-124340-559cb7b0`](https://wezterm.org/config/lua/wezterm.plugin/require.html)
+Beacon requires **WezTerm [`20230320-124340-559cb7b0`](https://wezterm.org/config/lua/wezterm.plugin/require.html)
 or newer** and Git. The stable channel also needs curl, a reachable local
 version tag, and a published GitHub release. Monitor a local checkout of
 the configured repository.
 
-Automatically loads [warp.wz](https://github.com/sravioli/warp.wz),
-[warden.wz](https://github.com/sravioli/warden.wz) and tries
-optional [log.wz](https://github.com/sravioli/log.wz), with native logging
-as the fallback. Local API modules take precedence over remote plugins.
+Beacon loads [warp.wz](https://github.com/sravioli/warp.wz) and
+[warden.wz](https://github.com/sravioli/warden.wz) automatically. It logs
+through warp's logger, and uses WezTerm's own logging when that logger is not
+available. Local API modules take precedence over remote plugins.
 
 ### Install and run
 
@@ -45,7 +45,7 @@ beacon.setup { repository = "sravioli/wezterm" }
 return config
 ```
 
-Replace `repository` with your config's actual `owner/name` if different.
+Replace `repository` with your config's actual `owner/name` if it is different.
 In an existing config, keep its builder and return. Add the import and setup.
 Open a GUI window and wait for the first status event plus five seconds.
 A newer release produces a toast. An up-to-date checkout stays quiet.
@@ -68,8 +68,8 @@ beacon.setup {
 Unstable compares the remote branch tip with local `HEAD` using
 `git merge-base --is-ancestor`. It stays quiet if local history already
 contains that tip, including when you have unpushed commits. It does not
-fetch objects or compare your uncommitted files. A missing local tip object
-is treated as an available update.
+fetch objects or compare your uncommitted files. Beacon treats a missing
+local tip object as an available update.
 
 Omit `branch` to follow the currently checked-out branch. A detached `HEAD`
 without an explicit branch skips the check.
@@ -132,8 +132,9 @@ beacon.setup {
 
 #### Option validation
 
-Options are checked against a schema when you call setup. Invalid options make `setup` log an error and return `false`. Unknown keys log a warning.
-Set `validate = false` once your configuration is stable. Beacon then never
+When you call setup, Beacon checks the options against a schema. Invalid
+options make `setup` log an error and return `false`. Unknown keys log a
+warning. Set `validate = false` once your configuration is stable. Beacon then never
 downloads or loads warden, and uses the options exactly as written. Typos and
 wrong types then go unnoticed.
 
@@ -150,8 +151,8 @@ Automatic checks need a visible window.
 
 Each successful setup replaces the previous resolved options rather than
 merging them, and registers at most one handler in that Lua context.
-Unknown fields are logged as warnings and ignored. Invalid options or a missing dependency log
-an error and return `false`. Before the first successful setup, Beacon is
+Beacon logs unknown fields as warnings and ignores them. Invalid options or a
+missing dependency log an error and return `false`. Before the first successful setup, Beacon is
 inactive. A failed reconfiguration leaves an earlier successful config active.
 
 Automatic checks record the next eligible time before attempting work, so
@@ -163,8 +164,8 @@ Manual checks do not reschedule the automatic cooldown.
 
 Stable compares three numeric version components from tags, accepting a
 leading `v`. A final release counts as newer than an installed prerelease
-of the same version (`v2.0.0` over `v2.0.0-rc.1`); prereleases are not
-ordered against each other.
+of the same version (`v2.0.0` over `v2.0.0-rc.1`). Beacon does not order
+prereleases against each other.
 Stable uses unauthenticated GitHub API requests and shares their rate limit.
 You cannot configure a token. Unstable uses `git ls-remote`, not that API.
 
@@ -195,8 +196,10 @@ See the [API annotations](../plugin/beacon/api.lua),
 
 beacon ships `beacon.update` for the
 [mosaic.wz](https://github.com/sravioli/mosaic.wz) status bar. While
-`beacon.available()` reports updates it shows an icon and how many
-repositories can be updated; each check logs which ones. It hides otherwise. mosaic reads the module only when a layout names it.
+`beacon.available()` reports updates, the module shows an icon and the number
+of repositories that have an update. Each check logs which repositories they
+are. Otherwise, the module hides. mosaic reads the module only when a layout
+names it.
 
 ```lua
 mosaic.setup {
