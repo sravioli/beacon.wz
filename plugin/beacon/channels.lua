@@ -39,15 +39,17 @@ local function git(cfg, ...)
   return run { "git", "-C", cfg.dir, ... }
 end
 
+---`v1.2.3-rc.1` parses as `{ 1, 2, 3, pre = true }`; build metadata (`+x`) is not a prerelease.
 ---@param tag any
----@return integer[]|nil
+---@return {[1]: integer, [2]: integer, [3]: integer, pre: boolean}|nil
 function M.parse_version(tag)
-  local major, minor, patch = tostring(tag):match "^v?(%d+)%.(%d+)%.(%d+)"
+  local major, minor, patch, rest = tostring(tag):match "^v?(%d+)%.(%d+)%.(%d+)(.*)$"
   if major then
-    return { tonumber(major), tonumber(minor), tonumber(patch) }
+    return { tonumber(major), tonumber(minor), tonumber(patch), pre = rest:sub(1, 1) == "-" }
   end
 end
 
+---A final release is newer than a prerelease of the same version.
 ---@param candidate integer[]
 ---@param installed integer[]
 ---@return boolean
@@ -57,7 +59,7 @@ function M.is_newer(candidate, installed)
       return candidate[i] > installed[i]
     end
   end
-  return false
+  return installed.pre == true and not candidate.pre
 end
 
 -- ── Channels ────────────────────────────────────────────────────────────────

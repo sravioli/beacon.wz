@@ -162,7 +162,9 @@ or branch. Changing branches within the same channel retains that cooldown.
 Manual checks do not reschedule the automatic cooldown.
 
 Stable compares three numeric version components from tags, accepting a
-leading `v`. It does not implement full SemVer prerelease ordering.
+leading `v`. A final release counts as newer than an installed prerelease
+of the same version (`v2.0.0` over `v2.0.0-rc.1`); prereleases are not
+ordered against each other.
 Stable uses unauthenticated GitHub API requests and shares their rate limit.
 You cannot configure a token. Unstable uses `git ls-remote`, not that API.
 

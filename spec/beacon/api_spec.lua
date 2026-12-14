@@ -283,6 +283,9 @@ describe("beacon", function()
       { "6.3.4", "6.3.10", true },
       { "6.3.4", "7.0.0", true },
       { "v6.3.4", "v6.4.0", true },
+      { "v7.0.0-rc.1", "v7.0.0", true },
+      { "7.0.0", "7.0.0-rc.1", false },
+      { "7.0.0+build.1", "7.0.0", false },
     } do
       it(("installed %s, latest %s"):format(case[1], case[2]), function()
         installed_tag = case[1]
