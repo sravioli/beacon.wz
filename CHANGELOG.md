@@ -2,6 +2,17 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.2.2](https://github.com/sravioli/beacon.wz/compare/04ce993c1aa44d4f90bbc3b2c538189e8e62b1bc..1.2.2) - 2026-12-14
+#### Bug Fixes
+- (**stable**) offer the final release over an installed prerelease - ([774c73a](https://github.com/sravioli/beacon.wz/commit/774c73a3d6d6da4c66a5d5ee1746767bed6dd674)) - sravioli
+- (**stable**) follow renamed repositories and their release pages - ([1c6947f](https://github.com/sravioli/beacon.wz/commit/1c6947fa9b3e7101b400c830489c0b10d8cb9913)) - sravioli
+- keep a found update when the second git call fails - ([10d91d4](https://github.com/sravioli/beacon.wz/commit/10d91d41cd809814d8b10879a890c96fcc88f51b)) - sravioli
+#### Continuous Integration
+- pin release actions to commit SHAs - ([0959438](https://github.com/sravioli/beacon.wz/commit/09594385bd54e60a2c63272cb13e2c4f910709d0)) - sravioli
+- install selene from its release binary - ([04ce993](https://github.com/sravioli/beacon.wz/commit/04ce993c1aa44d4f90bbc3b2c538189e8e62b1bc)) - sravioli
+
+- - -
+
 ## [1.2.1](https://github.com/sravioli/beacon.wz/compare/ff2056ede536898ef82c77f804bd7ed13e0f08ee..1.2.1) - 2026-11-22
 #### Bug Fixes
 - (**api**) report failed checks instead of 'Already up to date' - ([c8bc988](https://github.com/sravioli/beacon.wz/commit/c8bc988c771ab8b766df8485c2cb04a7fa461637)) - sravioli
