@@ -89,6 +89,7 @@ function M.stable(cfg)
     "--silent",
     "--show-error",
     "--fail",
+    "--location", -- renamed repositories answer 301
     "--connect-timeout",
     "5",
     "--max-time",
@@ -102,8 +103,10 @@ function M.stable(cfg)
   local tag = type(result) == "table" and result.tag_name
   local url = type(result) == "table" and result.html_url
   local latest = M.parse_version(tag)
-  local prefix = "https://github.com/" .. repository .. "/releases/"
-  if not latest or type(url) ~= "string" or url:sub(1, #prefix) ~= prefix then
+  -- Any GitHub release page: html_url has the canonical casing and, after a
+  -- rename (followed by --location), the new name.
+  local release_page = "^https://github%.com/[%w%-%._]+/[%w%-%._]+/releases/"
+  if not latest or type(url) ~= "string" or not url:find(release_page) then
     error("Unexpected GitHub release response.", 0)
   end
   if not M.is_newer(latest, installed) then

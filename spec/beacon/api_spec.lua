@@ -257,6 +257,7 @@ describe("beacon", function()
         "--silent",
         "--show-error",
         "--fail",
+        "--location",
         "--connect-timeout",
         "5",
         "--max-time",
@@ -374,7 +375,31 @@ describe("beacon", function()
       assert.equals("someone/fork release", notices[1][1])
     end)
 
-    it("rejects release links outside the repository", function()
+    it("accepts the canonical casing and a renamed repository's release page", function()
+      options.repository = "SRavioli/WezTerm"
+      reload()
+      wezterm._respond = respond
+      check()
+      assert.equals(1, #notices)
+      release.html_url = "https://github.com/sravioli/wezterm-config/releases/tag/6.5.0"
+      release.tag_name = "6.5.0"
+      wezterm.GLOBAL[state_key()].next_check = 0
+      check()
+      assert.equals(2, #notices)
+      assert.same({}, wezterm._logs.warn)
+    end)
+
+    it("reads the installed tag once and records it with the update", function()
+      check()
+      local describes = 0
+      for _, args in ipairs(wezterm._commands) do
+        describes = describes + (args[4] == "describe" and 1 or 0)
+      end
+      assert.equals(1, describes)
+      assert.equals("6.3.4", beacon.available()[1].installed)
+    end)
+
+    it("rejects release links outside GitHub", function()
       release.html_url = "https://example.com/releases/tag/6.4.0"
       check()
       assert.matches("Unexpected GitHub release response", wezterm._logs.warn[1], 1, true)
