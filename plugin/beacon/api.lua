@@ -81,9 +81,8 @@ local function run_check(cfg, window, force)
   return notice
 end
 
----Drop a recorded update once the checkout no longer has the version it was
----found against (e.g. after `wezterm.plugin.update_all()`), and check again.
----Local git only; runs on a config load and then every minute while an update is recorded.
+---Whether `verify` is due: on a config load, then every minute while an update
+---is recorded.
 ---@param watch Beacon.Watch
 ---@param state table
 ---@return boolean
@@ -92,6 +91,9 @@ local function needs_verify(watch, state)
     and os.time() - (watch.verified_at or -VERIFY_SECONDS) >= VERIFY_SECONDS
 end
 
+---Drop a recorded update once the checkout no longer has the version it was
+---found against (e.g. after `wezterm.plugin.update_all()`), and check again.
+---Local git only.
 ---@param watch Beacon.Watch
 local function verify(watch)
   local first = not watch.verified_at
